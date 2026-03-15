@@ -1,0 +1,48 @@
+package com.klancyser.sukura.commands;
+
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
+
+import java.util.Random;
+
+public class HelloCommand implements Listener {
+    
+    private static final String[] RESPONSES = {
+        "Привет! 👋 Как дела?",
+        "Эй! Рад тебя видеть! 😊",
+        "Салют! Что нового? 🎮",
+        "Привет там! Как настроение? 🌟",
+        "Хай! Чем я могу помочь? 💬",
+        "Добрый день! 🙌",
+        "Привеееет! Давай дружить! 🤝",
+        "Ой, привет! Не ожидал! 😄",
+        "Салю! Кажется мы встречались раньше? 🤔",
+        "Привет, мой друг! Рад видеть тебя! ✨"
+    };
+    
+    private Random random = new Random();
+    
+    @EventHandler
+    public void onPlayerChat(AsyncPlayerChatEvent event) {
+        Player player = event.getPlayer();
+        String message = event.getMessage();
+        
+        // Проверяем, содержит ли сообщение команду
+        if (message.equalsIgnoreCase("!Привет!") || message.equalsIgnoreCase("!привет!")) {
+            // Отменяем оригинальное сообщение
+            event.setCancelled(true);
+            
+            // Получаем случайный ответ
+            String response = RESPONSES[random.nextInt(RESPONSES.length)];
+            
+            // Отправляем сообщение всем игрокам на сервере
+            Bukkit.broadcastMessage("§6[AI] §f" + response);
+            
+            // Альтернативно: отправить только игроку
+            // player.sendMessage("§6[AI] §f" + response);
+        }
+    }
+}
