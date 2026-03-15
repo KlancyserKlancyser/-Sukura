@@ -1,0 +1,37 @@
+# Discord Bot Help Command Example
+import discord
+from discord.ext import commands
+
+# Initialize the bot
+bot = commands.Bot(command_prefix="#", intents=discord.Intents.default())
+
+@bot.event
+async def on_ready():
+    print(f"{bot.user} has connected to Discord!")
+
+@bot.command(name="help")
+async def help_command(ctx):
+    """Display all available commands"""
+    embed = discord.Embed(
+        title="Available Commands",
+        description="Here are all the commands you can use:",
+        color=discord.Color.blue()
+    )
+    
+    embed.add_field(name="#pay", value="Send money to another player", inline=False)
+    embed.add_field(name="#casino", value="Play casino games and win prizes", inline=False)
+    
+    await ctx.send(embed=embed)
+
+@bot.command(name="pay")
+async def pay_command(ctx, member: discord.Member, amount: int):
+    """Send money to another player"""
+    await ctx.send(f"{ctx.author.mention} paid {member.mention} {amount} coins!")
+
+@bot.command(name="casino")
+async def casino_command(ctx):
+    """Play casino games"""
+    await ctx.send(f"{ctx.author.mention} opened the casino! Place your bets!")
+
+# Run the bot
+bot.run("YOUR_BOT_TOKEN_HERE")
